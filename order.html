@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Замовлення - GameTrade</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-wrap header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="logo.svg?v=2" alt="GameTrade" class="logo-img">
+        <span>GameTrade</span>
+        <span class="brand-tag">Digital Store</span>
+      </a>
+      <nav class="main-nav" aria-label="Головне меню">
+        <a href="index.html">Головна</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="advantages_block.html">Переваги</a>
+        <a href="rules.html">Правила</a>
+        <a href="order.html" class="active">Замовлення</a>
+        <a href="about.html">Про нас</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="page-wrap">
+      <section class="two-col-grid">
+        <div class="surface-card">
+          <h1>Оформлення замовлення або відгук</h1>
+          <p class="text-muted-gt">
+            Вкажіть контакти та потрібний товар, і ми надішлемо ключ або реквізити для оплати.
+            Також тут можна залишити відгук про роботу сайту.
+          </p>
+
+          <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="form-group">
+              <label for="userName">Ім'я або нікнейм *</label>
+              <input type="text" id="userName" name="userName" placeholder="Наприклад: Артур або PlayerOne" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userContact">Telegram або Email *</label>
+              <input type="text" id="userContact" name="userContact" placeholder="@username або name@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="requestType">Мета звернення</label>
+              <select id="requestType" name="requestType">
+                <option value="Замовлення товару / послуги">Замовлення товару / послуги</option>
+                <option value="Відгук про магазин">Відгук про магазин</option>
+                <option value="Питання підтримці">Питання підтримці</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceItem">Товар або послуга</label>
+              <select id="serviceItem" name="serviceItem">
+                <option value="CS2 Prime Status">CS2 Prime Status - 569 грн</option>
+                <option value="Поповнення Steam">Поповнення гаманця Steam - від 100 грн</option>
+                <option value="Xbox Game Pass Ultimate">Xbox Game Pass Ultimate (1 міс.) - 320 грн</option>
+                <option value="PlayStation Plus Extra">PlayStation Plus Extra (1 міс.) - 410 грн</option>
+                <option value="S.T.A.L.K.E.R. 2 (Steam Key)">S.T.A.L.K.E.R. 2: Heart of Chornobyl - 1 149 грн</option>
+                <option value="Helldivers 2 (Steam Key)">Helldivers 2 (Steam Key) - 1 079 грн</option>
+                <option value="Поповнення Valorant Points">Поповнення Valorant Points - від 190 грн</option>
+                <option value="Гарант безпечної угоди">Послуга "Гарант безпечної угоди" (3%)</option>
+                <option value="Відгук без замовлення">Лише відгук про сайт</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="comment">Коментар або логін для поповнення *</label>
+              <textarea id="comment" name="comment" rows="4" placeholder="Вкажіть логін Steam для поповнення або напишіть ваш відгук..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-accent">Надіслати заявку</button>
+              <button type="reset" class="btn-outline">Очистити</button>
+            </div>
+
+            <div class="form-result" id="formResult"></div>
+          </form>
+        </div>
+
+        <div class="surface-card">
+          <h2>Порядок обробки</h2>
+          <ol class="clean-list">
+            <li>Ви заповнюєте форму та вказуєте зручний контакт.</li>
+            <li>Оператор перевіряє наявність товару й надсилає рахунок.</li>
+            <li>Після оплати ключ приходить за 1-10 хвилин.</li>
+          </ol>
+          <p class="text-muted-gt">
+            Перед купівлею рекомендуємо переглянути <a href="rules.html">Правила та гарантії</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-wrap footer-inner">
+      <p>&copy; 2026 Артур - GameTrade | Тел.: +380 (68) 519-06-51</p>
+      <div class="footer-links">
+        <a href="https://t.me/artur0732" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://discord.com/users/614977700750163991" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var item = params.get('item');
+      if (item) {
+        var select = document.getElementById('serviceItem');
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.toLowerCase() === item.toLowerCase()) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    })();
+
+    function submitOrder(event) {
+      event.preventDefault();
+      var name = document.getElementById('userName').value.trim();
+      var reqType = document.getElementById('requestType').value;
+      var item = document.getElementById('serviceItem').value;
+      var result = document.getElementById('formResult');
+      result.classList.add('visible');
+      result.textContent = 'Дякуємо, ' + name + '! Заявку ("' + reqType + ' - ' + item + '") прийнято. Оператор відповість найближчим часом.';
+      document.getElementById('orderForm').reset();
+    }
+  </script>
+</body>
+</html>
